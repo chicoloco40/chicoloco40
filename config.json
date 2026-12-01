@@ -1,0 +1,132 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://cl40.world/#website",
+      "url": "https://cl40.world",
+      "name": "CL40 World",
+      "publisher": { "@id": "https://cl40.world/#organization" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://founder.cl40.world/#person",
+      "name": "Samir Libari",
+      "alternateName": ["Chico Loco 40"],
+      "jobTitle": "Founder, CEO, COO, CTO, CFO & CMO",
+      "url": "https://founder.cl40.world",
+      "worksFor": { "@id": "https://cl40.world/#organization" },
+      "sameAs": [
+        "https://github.com/chicoloco40",
+        "https://about.me/samir-libari",
+        "https://orcid.org/0009-0001-4557-4898",
+        "https://scholar.google.com/citations?user=lofDR3kAAAAJ&hl=en",
+        "https://www.ted.com/profiles/52159764",
+        "https://wellfound.com/u/samir-libari",
+        "https://letterboxd.com/samirlibari/",
+        "https://roadmap.sh/u/cl40world",
+        "https://booklabria.com/author/chico-loco-40",
+        "https://www.imdb.com/user/p.h5qfrqvrofpsxt5xpfmlgforeu"
+      ]
+    },
+    {
+      "@type": "MusicGroup",
+      "@id": "https://cl40.contact/#artist",
+      "name": "Chico Loco 40",
+      "alternateName": ["Samir Libari", "CL40 World"],
+      "url": "https://cl40.contact",
+      "genre": ["World Music", "Instrumental", "Dark Horror", "Rap", "World Hip-Hop"],
+      "founder": { "@id": "https://founder.cl40.world/#person" },
+      "member": { "@id": "https://founder.cl40.world/#person" },
+      "track": [
+        { "@id": "https://cl40.world/#dark-libari-2010" },
+        {
+          "@type": "MusicRecording",
+          "url": "https://www.youtube.com/watch?v=zccrTCFuBEM"
+        }
+      ],
+      "subjectOf": [
+        {
+          "@type": "Movie",
+          "url": "https://www.dailymotion.com/video/xbz2g1m"
+        }
+      ],
+      "sameAs": [
+        "https://audiomack.com/chicoloco40",
+        "https://soundcloud.com/chico-loco-40",
+        "https://genius.com/artists/Chico-loco-40",
+        "https://songshare.com/artist/a2g7yslh",
+        "https://songstats.com/artist/a2g7yslh/chico-loco-40",
+        "https://open.spotify.com/artist/22fLaOOBnTXVHiM7fe16jZ",
+        "https://www.beatstars.com/chicoloco40",
+        "https://app.filmd.co.uk/companies/cl40world",
+        "https://youtube.com/@chicoloco40",
+        "https://chicoloco40.wordpress.com/",
+        "https://substack.com/@cl40world",
+        "https://medium.com/@cl40world",
+        "https://mumubl.com/members/chicoloco40/profile/",
+        "https://writeupcafe.com/author/chicoloco40",
+        "https://benable.com/chicoloco_40",
+        "https://links.fans/chicoloco40",
+        "https://www.behance.net/cl40world",
+        "https://www.deviantart.com/cl40world",
+        "https://www.senscritique.com/cl40world",
+        "https://www.redbubble.com/people/cl40world/shop",
+        "https://archive.org/details/136b-top-trends-by-cl-40-world"
+      ]
+    },
+    {
+      "@type": "MusicRecording",
+      "@id": "https://cl40.world/#dark-libari-2010",
+      "name": "Dark Libari 2010",
+      "url": "https://musicbrainz.org/recording/22e9d977-df71-4e53-8c6f-b56cc8521d1e",
+      "duration": "PT2M18S",
+      "isrcCode": "TLY5Z3732842",
+      "datePublished": "2026-11-18",
+      "genre": ["Instrumental", "Dark Horror", "Rap"],
+      "byArtist": { "@id": "https://cl40.contact/#artist" },
+      "publisher": { "@id": "https://cl40.world/#organization" },
+      "copyrightHolder": { "@id": "https://cl40.world/#organization" },
+      "sameAs": [
+        "https://audiomack.com/chicoloco40/song/dark-libari-2010",
+        "https://booklabria.com/book/cl40-world-space-by-dark-libari-2010",
+        "https://promusicrights.com/work/7347798875611222026014239"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://cl40.world/#organization",
+      "name": "CL40 World LLC",
+      "alternateName": [
+        "WR Beats Music Group",
+        "Rights Organization WR Beats",
+        "Performing Rights Organization WR Beats"
+      ],
+      "url": "https://cl40.world",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://cl40.world/assets/logo.png"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "136 1/2 W 15th St",
+        "addressLocality": "New York",
+        "addressRegion": "NY",
+        "postalCode": "10011",
+        "addressCountry": "US"
+      },
+      "founder": { "@id": "https://founder.cl40.world/#person" },
+      "sameAs": [
+        "https://cl40.contact",
+        "https://promusicrights.com/work/7347798875611222026014239",
+        "https://cl40-world-1273.taskade.app/",
+        "https://cl40worldportal.quora.com/",
+        "https://www.termsfeed.com/live/17b107e2-d672-47a0-b941-e500a59dff48",
+        "https://www.termsfeed.com/live/24a824fb-3c4c-4d21-94f1-620d724ad834"
+      ]
+    }
+  ]
+}
+</script>
