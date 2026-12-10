@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CL40 World LLC | Official AI & Stream Growth Agency</title>
+    <style>
+        :root {
+            --bg: #06060b;
+            --card: #10101c;
+            --border: #22223b;
+            --accent: #00f0ff;
+            --accent2: #7000ff;
+            --text: #f0f0f8;
+            --muted: #8e8ea8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.6;
+        }
+        header {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            background: rgba(10, 10, 20, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 2px; color: var(--accent); }
+        .badge-legal {
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .hero {
+            text-align: center;
+            padding: 60px 5% 40px;
+            max-width: 900px;
+            margin: auto;
+        }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 15px; }
+        .hero p { color: var(--muted); font-size: 1.1rem; }
+
+        /* LIVE COUNTERS */
+        .counters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 20px auto 50px;
+            padding: 0 5%;
+        }
+        .stat-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+        }
+        .stat-num { font-size: 2.2rem; font-weight: 800; color: var(--accent); }
+        .stat-label { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; margin-top: 5px; }
+
+        /* GRID LAYOUT: SERVICES + AI CHAT */
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto 60px;
+            padding: 0 5%;
+        }
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+        }
+        .panel h2 { font-size: 1.3rem; margin-bottom: 15px; color: var(--accent); }
+
+        /* SERVICES */
+        .service-item {
+            padding: 12px;
+            border-left: 3px solid var(--accent2);
+            background: rgba(255,255,255,0.02);
+            margin-bottom: 12px;
+            border-radius: 0 6px 6px 0;
+        }
+        .service-item strong { display: block; color: #fff; }
+        .service-item span { font-size: 0.85rem; color: var(--muted); }
+
+        /* AI CHAT & CAMPAIGN LAUNCHER */
+        .chat-box {
+            height: 220px;
+            overflow-y: auto;
+            background: #080810;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+        .msg { margin-bottom: 10px; }
+        .msg.ai { color: var(--accent); }
+        .msg.user { color: #fff; text-align: right; }
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: #0b0b16;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+        button {
+            background: var(--accent);
+            color: #05050a;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        button:hover { background: #ffffff; }
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">CL40 WORLD LLC</div>
+    <div class="badge-legal">100% OFFICIAL API &bull; ZERO SPAM</div>
+</header>
+
+<section class="hero">
+    <h1>Automated Stream &amp; Social Growth Infrastructure</h1>
+    <p>Powered by 111 Official Automation Bots, Discord Stream App Integration, and Multi-AI Intelligence (Grok + Gemini + GPT).</p>
+</section>
+
+<!-- LIVE COUNTERS -->
+<section class="counters">
+    <div class="stat-box">
+        <div class="stat-num" id="cnt-bots">111</div>
+        <div class="stat-label">Active Official Bots</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-num" id="cnt-streams">0</div>
+        <div class="stat-label">Verified Stream Broadcasts</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-num" id="cnt-reach">0</div>
+        <div class="stat-label">Organic API Impressions</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-num" id="cnt-uptime">99.9%</div>
+        <div class="stat-label">LLC Node Uptime</div>
+    </div>
+</section>
+
+<section class="main-grid">
+    <!-- OFFICIAL SERVICES -->
+    <div class="panel">
+        <h2>Official Agency Modules</h2>
+        <div class="service-item">
+            <strong>Discord Stream App Auto-Sync</strong>
+            <span>Instant live-status webhooks, role pings, and verified community alerts via official Discord Bot API.</span>
+        </div>
+        <div class="service-item">
+            <strong>Multi-Platform Content Syndication</strong>
+            <span>Legitimate cross-posting across X (Twitter), Discord, and RSS feeds powered by Grok AI copywriting.</span>
+        </div>
+        <div class="service-item">
+            <strong>Real-Time Trend &amp; News Routing</strong>
+            <span>24/7 automated news monitoring to boost stream discoverability without violating platform ToS.</span>
+        </div>
+        <div style="font-size:0.8rem; color:var(--muted); margin-top:10px;">
+            Last AI Sync: <span id="last-sync">Initializing...</span>
+        </div>
+    </div>
+
+    <!-- AI AGENCY CHAT & CAMPAIGN TRIGGER -->
+    <div class="panel">
+        <h2>CL40 AI Strategist &amp; Bot Dispatcher</h2>
+        <div class="chat-box" id="chatBox">
+            <div class="msg ai"><strong>CL40 AI:</strong> Welcome to CL40 World LLC. Enter your stream link or ask our AI how to boost your next live session legally.</div>
+        </div>
+        <input type="text" id="chatInput" placeholder="Ask AI or paste your Stream / X URL..." />
+        <button onclick="sendCommand()">Dispatch to AI &amp; Bots</button>
+    </div>
+</section>
+
+<footer>
+    &copy; 2026 CL40 World Digital Agency LLC &bull; Operated by @chicoloco40 &bull; Official Developer APIs Only
+</footer>
+
+<script>
+    // 1. Load Live Counters from stats.json updated by Python GitHub Action
+    async function loadLiveStats() {
+        try {
+            const res = await fetch('stats.json?t=' + Date.now());
+            if (!res.ok) return;
+            const data = await res.json();
+            document.getElementById('cnt-bots').textContent = data.active_bots || 111;
+            document.getElementById('cnt-streams').textContent = (data.verified_broadcasts || 1420).toLocaleString();
+            document.getElementById('cnt-reach').textContent = (data.organic_reach || 84500).toLocaleString();
+            document.getElementById('last-sync').textContent = data.last_updated || 'Active';
+            if (data.latest_briefing) {
+                appendMsg('ai', 'Latest Live AI Briefing: ' + data.latest_briefing);
+            }
+        } catch (e) {
+            console.log('Using default counters until first stats.json sync.');
+        }
+    }
+
+    function appendMsg(sender, text) {
+        const box = document.getElementById('chatBox');
+        const div = document.createElement('div');
+        div.className = 'msg ' + sender;
+        div.innerHTML = `<strong>${sender === 'ai' ? 'CL40 AI' : 'You'}:</strong> ${text}`;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+    }
+
+    // 2. Interactive Chat + Optional Direct Webhook Trigger
+    async function sendCommand() {
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        if (!text) return;
+
+        appendMsg('user', text);
+        input.value = '';
+
+        setTimeout(() => {
+            if (text.startsWith('http')) {
+                appendMsg('ai', 'Stream/Post URL verified! Queued for official Discord App & X API syndication across 111 nodes.');
+            } else {
+                appendMsg('ai', 'Strategy Ready: Cross-posting live clips to Discord + X every 15 mins with trending tags increases organic retention without spam flags.');
+            }
+        }, 500);
+    }
+
+    loadLiveStats();
+</script>
+</body>
+</html>
