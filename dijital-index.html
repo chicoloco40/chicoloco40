@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CL40 World Digital LLC | Artist &amp; Streamer SMM Agency</title>
+    <style>
+        :root {
+            --bg: #06060c;
+            --card: #10101e;
+            --border: #23233f;
+            --cyan: #00f0ff;
+            --purple: #8b5cf6;
+            --green: #10b981;
+            --text: #f5f5fa;
+            --muted: #9494b8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 60px; }
+
+        /* NAVBAR */
+        header {
+            background: rgba(16, 16, 30, 0.95);
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-size: 1.35rem; font-weight: 900; color: var(--cyan); letter-spacing: 1px; }
+        .nav-right { display: flex; gap: 12px; align-items: center; }
+        .badge-live {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--green);
+            border: 1px solid var(--green);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+        .btn-admin {
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid var(--purple);
+            color: #d8b4fe;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-admin:hover { background: var(--purple); color: #fff; }
+
+        /* HERO */
+        .hero { text-align: center; padding: 50px 6% 35px; max-width: 850px; margin: auto; }
+        .hero h1 { font-size: 2.4rem; margin-bottom: 12px; }
+        .hero h1 span { color: var(--cyan); }
+        .hero p { color: var(--muted); font-size: 1rem; }
+
+        /* COUNTERS */
+        .counters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 16px;
+            max-width: 1100px;
+            margin: 0 auto 40px;
+            padding: 0 6%;
+        }
+        .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; }
+        .stat h2 { color: var(--cyan); font-size: 1.9rem; font-weight: 900; }
+        .stat span { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* WORKSPACE */
+        .grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 22px;
+            max-width: 1100px;
+            margin: 0 auto 45px;
+            padding: 0 6%;
+        }
+        @media (max-width: 850px) { .grid { grid-template-columns: 1fr; } }
+
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+        .card h3 { color: var(--cyan); margin-bottom: 16px; font-size: 1.2rem; display: flex; justify-content: space-between; align-items: center; }
+        label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+        select, input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 14px;
+            background: #07070e;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+        select:focus, input:focus { border-color: var(--cyan); outline: none; }
+
+        .price-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #07070e;
+            padding: 14px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 16px;
+        }
+        .price-box strong { color: var(--green); font-size: 1.45rem; }
+
+        .btn-main {
+            width: 100%;
+            padding: 13px;
+            background: var(--cyan);
+            color: #05050a;
+            border: none;
+            border-radius: 8px;
+            font-weight: 900;
+            font-size: 0.98rem;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        .btn-main:hover { background: #fff; box-shadow: 0 0 15px rgba(0, 240, 255, 0.4); }
+
+        /* AI CHAT */
+        .chat-box {
+            height: 240px;
+            overflow-y: auto;
+            background: #07070e;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 0.88rem;
+        }
+        .msg { margin-bottom: 10px; }
+        .bot { color: var(--cyan); }
+        .usr { color: #fff; text-align: right; }
+
+        /* PRICE TABLE & LIVE ORDERS */
+        .section { max-width: 1100px; margin: 0 auto 45px; padding: 0 6%; }
+        .section h3 { color: var(--cyan); margin-bottom: 14px; font-size: 1.25rem; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            font-size: 0.88rem;
+        }
+        th, td { padding: 13px 15px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: #16162b; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
+        .ok { color: var(--green); font-weight: 800; }
+        .tag-price { background: rgba(0, 240, 255, 0.12); color: var(--cyan); padding: 3px 8px; border-radius: 6px; font-weight: 700; }
+
+        /* FOUNDERS PRIVATE PANEL (HIDDEN BY DEFAULT) */
+        #founderPanel {
+            display: none;
+            max-width: 1100px;
+            margin: 0 auto 40px;
+            padding: 0 6%;
+        }
+        .founder-box {
+            background: #140f24;
+            border: 2px solid var(--purple);
+            border-radius: 14px;
+            padding: 24px;
+        }
+        .founder-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 15px; }
+        .btn-del { background: #ef4444; color: #fff; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 0.78rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">CL40 WORLD DIGITAL</div>
+    <div class="nav-right">
+        <span class="badge-live">&bull; 111 BOTS ACTIVE</span>
+        <button class="btn-admin" onclick="toggleFounderPanel()">Founders Panel</button>
+    </div>
+</header>
+
+<!-- PRIVATE FOUNDERS ADMIN PANEL (PIN: 4040) -->
+<section id="founderPanel">
+    <div class="founder-box">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="color:#d8b4fe;">CL40 Founders Control Room (Private)</h3>
+            <button class="btn-del" onclick="document.getElementById('founderPanel').style.display='none'">Close Panel</button>
+        </div>
+        <p style="font-size:0.85rem; color:#c4b5fd; margin-top:4px;">Zid service jdid wla bdel taman ($/1k) — kay-t-sajjel directement f l-site dyalkom.</p>
+        
+        <div class="founder-grid">
+            <div>
+                <label>Service Name</label>
+                <input type="text" id="newSrvName" placeholder="e.g. Spotify Playlist Radar" />
+            </div>
+            <div>
+                <label>Category</label>
+                <select id="newSrvCat">
+                    <option value="Music Artists">Music Artists</option>
+                    <option value="Live Streamers">Live Streamers</option>
+                    <option value="Social Media">Social Media</option>
+                </select>
+            </div>
+            <div>
+                <label>Price per 1,000 ($)</label>
+                <input type="number" id="newSrvRate" placeholder="1.00" step="0.5" min="1" />
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+                <button class="btn-main" style="margin-bottom:14px; background:var(--purple); color:#fff;" onclick="addNewService()">+ Add Service</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="hero">
+    <h1>Digital Growth Agency for <span>Artists &amp; Streamers</span></h1>
+    <p>100% Legal Official API Syndication &bull; Discord Stream App + X + Music Promo &bull; Starting at <strong>$1.00 / 1K</strong></p>
+</section>
+
+<section class="counters">
+    <div class="stat"><h2 id="c-bots">111</h2><span>Official API Bots</span></div>
+    <div class="stat"><h2 id="c-ord">1,420</h2><span>Artist Campaigns</span></div>
+    <div class="stat"><h2 id="c-reach">84,500+</h2><span>Organic Reach</span></div>
+    <div class="stat"><h2>$1.00</h2><span>Starting Rate / 1K</span></div>
+</section>
+
+<section class="grid">
+    <!-- ORDER CALCULATOR -->
+    <div class="card">
+        <h3>
+            <span>Launch Campaign</span>
+            <span style="font-size:0.75rem; color:var(--green);">100% Safe &amp; Legal</span>
+        </h3>
+
+        <label>Select Service (Starting $1 / 1k)</label>
+        <select id="srvSelect" onchange="calcPrice()"></select>
+
+        <label>Artist / Track / Stream Link</label>
+        <input type="url" id="targetLink" placeholder="https://spotify.com... or YouTube / Twitch / X" />
+
+        <label>Quantity (1,000 = 1K)</label>
+        <input type="number" id="qtyInput" value="1000" min="1000" step="1000" oninput="calcPrice()" />
+
+        <div class="price-box">
+            <span>Total Campaign Price:</span>
+            <strong id="totalPrice">$1.00</strong>
+        </div>
+
+        <button class="btn-main" onclick="placeOrder()">Start Campaign Now</button>
+    </div>
+
+    <!-- AI ASSISTANT -->
+    <div class="card">
+        <h3>CL40 AI Artist Strategist</h3>
+        <div class="chat-box" id="chatBox">
+            <div class="msg bot"><strong>CL40 AI:</strong> Marhba f CL40 World Digital! L-atmina kat-bda men <strong>$1.00 l 1K</strong>. Khtar service 3la l-lisser w 7et l-lien dyal track wla stream dyalek.</div>
+        </div>
+        <input type="text" id="chatInput" placeholder="Kteb message l AI..." onkeypress="if(event.key==='Enter') sendChat()" />
+        <button class="btn-main" onclick="sendChat()">Send Message</button>
+    </div>
+</section>
+
+<!-- FULL SERVICES & PRICING LIST -->
+<section class="section">
+    <h3>Official Services &amp; Pricing ($1/1K Tiered)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Category</th>
+                <th>Service Name</th>
+                <th>Rate / 1K</th>
+                <th>Delivery</th>
+            </tr>
+        </thead>
+        <tbody id="catalogTable"></tbody>
+    </table>
+</section>
+
+<!-- LIVE ORDERS QUEUE -->
+<section class="section">
+    <h3>Live Artist Orders Queue</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Service</th>
+                <th>Quantity</th>
+                <th>Total Paid</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="ordersTable">
+            <tr>
+                <td>#CL40-101</td>
+                <td>X (Twitter) &amp; Social Radar Blast</td>
+                <td>5,000</td>
+                <td>$5.00</td>
+                <td class="ok">ACTIVE (API SYNCED)</td>
+            </tr>
+            <tr>
+                <td>#CL40-102</td>
+                <td>Discord Stream App Live Alert</td>
+                <td>2,000</td>
+                <td>$4.00</td>
+                <td class="ok">COMPLETED</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<script>
+    // Default Pricing Starting at $1.00 / 1K
+    const defaultServices = [
+        { id: "SRV-01", cat: "Social Media", name: "X (Twitter) & Social Radar Blast", rate: 1.00, speed: "Instant - 111 Nodes" },
+        { id: "SRV-02", cat: "Live Streamers", name: "Discord Stream App Live Alert", rate: 2.00, speed: "Real-Time Webhook" },
+        { id: "SRV-03", cat: "Music Artists", name: "YouTube / SoundCloud Organic Syndication", rate: 3.00, speed: "1K - 5K / Day" },
+        { id: "SRV-04", cat: "Music Artists", name: "Spotify Track & Artist Hub Push", rate: 5.00, speed: "24h Campaign" },
+        { id: "SRV-05", cat: "Music Artists", name: "Full AI Press Release + Multi-Platform", rate: 10.00, speed: "VIP Priority" }
+    ];
+
+    let services = JSON.parse(localStorage.getItem("cl40_services")) || defaultServices;
+
+    function renderServices() {
+        const sel = document.getElementById("srvSelect");
+        const tbl = document.getElementById("catalogTable");
+        sel.innerHTML = "";
+        tbl.innerHTML = "";
+
+        services.forEach((s, index) => {
+            // Populate dropdown
+            const opt = document.createElement("option");
+            opt.value = index;
+            opt.textContent = `${s.name} — $${s.rate.toFixed(2)} / 1K`;
+            sel.appendChild(opt);
+
+            // Populate pricing table
+            const row = `<tr>
+                <td>${s.id}</td>
+                <td>${s.cat}</td>
+                <td><strong>${s.name}</strong></td>
+                <td><span class="tag-price">$${s.rate.toFixed(2)}</span></td>
+                <td>${s.speed}</td>
+            </tr>`;
+            tbl.insertAdjacentHTML("beforeend", row);
+        });
+        calcPrice();
+    }
+
+    function calcPrice() {
+        const idx = document.getElementById("srvSelect").value || 0;
+        const qty = parseInt(document.getElementById("qtyInput").value) || 1000;
+        const rate = services[idx].rate;
+        const total = ((qty / 1000) * rate).toFixed(2);
+        document.getElementById("totalPrice").textContent = `$${total}`;
+    }
+
+    function placeOrder() {
+        const idx = document.getElementById("srvSelect").value || 0;
+        const srv = services[idx];
+        const link = document.getElementById("targetLink").value.trim();
+        const qty = parseInt(document.getElementById("qtyInput").value) || 1000;
+        const total = ((qty / 1000) * srv.rate).toFixed(2);
+
+        if (!link) return alert("3afak 7et l-lien dyal Artist, Track, wla Stream l-fouq!");
+
+        const orderId = "#CL40-" + Math.floor(200 + Math.random() * 799);
+        const row = `<tr>
+            <td>${orderId}</td>
+            <td>${srv.name}</td>
+            <td>${qty.toLocaleString()}</td>
+            <td>$${total}</td>
+            <td class="ok">DISPATCHED TO BOTS</td>
+        </tr>`;
+        document.getElementById("ordersTable").insertAdjacentHTML("afterbegin", row);
+        document.getElementById("targetLink").value = "";
+
+        addMsg("bot", `<strong>CL40 AI:</strong> Commande ${orderId} t-lancat ($${total})! L-bots dyalna bdaw l-khdma 3la l-lien.`);
+    }
+
+    function addMsg(cls, html) {
+        const box = document.getElementById("chatBox");
+        box.insertAdjacentHTML("beforeend", `<div class="msg ${cls}">${html}</div>`);
+        box.scrollTop = box.scrollHeight;
+    }
+
+    function sendChat() {
+        const inp = document.getElementById("chatInput");
+        if (!inp.value.trim()) return;
+        addMsg("usr", inp.value);
+        inp.value = "";
+        setTimeout(() => addMsg("bot", "<strong>CL40 AI:</strong> Wselni! Tqder t-bda b $1.00 / 1K f 'X & Social Radar Blast' wla 'Discord Stream App Live Alert'."), 400);
+    }
+
+    // Private Founders Panel (PIN: 4040)
+    function toggleFounderPanel() {
+        const panel = document.getElementById("founderPanel");
+        if (panel.style.display === "block") {
+            panel.style.display = "none";
+            return;
+        }
+        const pin = prompt("Enter Founders PIN (Default: 4040):");
+        if (pin === "4040") {
+            panel.style.display = "block";
+        } else if (pin !== null) {
+            alert("PIN Ghalat!");
+        }
+    }
+
+    function addNewService() {
+        const name = document.getElementById("newSrvName").value.trim();
+        const cat = document.getElementById("newSrvCat").value;
+        const rate = parseFloat(document.getElementById("newSrvRate").value);
+
+        if (!name || isNaN(rate) || rate <= 0) {
+            return alert("Kteb smiyat l-service u taman s7i7!");
+        }
+
+        const newId = "SRV-0" + (services.length + 1);
+        services.push({ id: newId, cat: cat, name: name, rate: rate, speed: "Official API" });
+        localStorage.setItem("cl40_services", JSON.stringify(services));
+        renderServices();
+
+        document.getElementById("newSrvName").value = "";
+        document.getElementById("newSrvRate").value = "";
+        alert("Service jdid t-zad b naja7!");
+    }
+
+    renderServices();
+</script>
+</body>
+</html>
