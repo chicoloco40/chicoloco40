@@ -1,0 +1,7 @@
+      - name: Update Website Counters (stats.json)
+        run: |
+          git config user.name "CL40 Agency Bot"
+          git config user.email "bot@cl40world.com"
+          git add stats.json
+          git commit -m "Update live agency counters [skip ci]" || echo "No counter changes"
+          git push
