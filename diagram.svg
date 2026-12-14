@@ -1,0 +1,23 @@
+<svg class="dark " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 85.56 57" width="85.56" height="57" id="me7fd01__root" data-diagram-type="smiles">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .t-label{font-size:13px;font-weight:500}.mercat .t-micro{font-size:8px;font-weight:600}</style>
+  <style data-mercat-style="theme-light">#me7fd01__root{--m-text:#1f1f1f;--m-line:#545454}</style>
+  <style data-mercat-style="theme-dark">#me7fd01__root.dark{--m-text:#e3e3e3;--m-line:#bfbfbf}</style>
+  <style data-mercat-style="type">#me7fd01__root .bond{fill:none;stroke:var(--m-line);stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round}#me7fd01__root .atom .m-label{fill:var(--m-text);font-size:12px;font-weight:600}#me7fd01__root .atom .atom-sub{font-size:8px;font-weight:600}</style>
+  <style data-mercat-style="diagram">#me7fd01__root .atom-n .m-label{fill:#1a73e8}#me7fd01__root .atom-o .m-label{fill:#d93025}#me7fd01__root .atom-h .m-label,#me7fd01__root .atom-h.m-label{fill:#3c4043}#me7fd01__root.dark .atom-n .m-label{fill:#8ab4f8}#me7fd01__root.dark .atom-o .m-label{fill:#f28b82}#me7fd01__root.dark .atom-h .m-label,#me7fd01__root.dark .atom-h.m-label{fill:#bdc1c6}</style>
+  <g class="mercat mercat-smiles">
+    <g class="smiles-molecule">
+      <g class="bond-group" id="me7fd01__bond__0__1">
+        <line x1="37.6" y1="32.61" x2="51.2" y2="24.75" class="bond" data-from="atom1" data-to="atom2" data-bond-type="single"/>
+      </g>
+      <g class="atom atom-n" id="me7fd01__atom__1" data-id="atom1" data-element="N">
+        <text x="15" y="36" class="m-label t-label atom-h" text-anchor="start">H</text>
+        <text x="23.16" y="39" class="m-label t-micro atom-h atom-sub" text-anchor="start">2</text>
+        <text x="27.64" y="36" class="m-label t-label" text-anchor="start">N</text>
+      </g>
+      <g class="atom atom-o" id="me7fd01__atom__1__1" data-id="atom2" data-element="O">
+        <text x="53" y="21" class="m-label t-label" text-anchor="start">O</text>
+        <text x="62.4" y="21" class="m-label t-label atom-h" text-anchor="start">H</text>
+      </g>
+    </g>
+  </g>
+</svg>
