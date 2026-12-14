@@ -1,0 +1,26 @@
+{
+  "background_color": "#ffffff",
+  "description": "cl40worldspace",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "CL40 World Space",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "cl40worldspace",
+  "start_url": "/",
+  "theme_color": "#FA5C5C",
+  "icons": [
+    {
+      "src": "https://cl40worldspace.itch.io/favicon.ico",
+      "type": "image/x-icon",
+      "isSquare": false,
+      "isPng": false,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 0,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    }
+  ]
+}
