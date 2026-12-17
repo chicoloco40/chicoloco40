@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chico Loco 40 App</title>
+<meta name="claude:search" content="Chico Loco 40 App is an offline-first music, lyrics, film and store hub for the artist Chico Loco 40 (CL40 World, WR Beats Music Group). Search songs, lyrics, albums and DVD films, play local MP3/MP4 files, read lyrics as rolling movie credits, and open official links. A Network tab lists portals, streaming, social, press and publishing profiles. Dark obsidian look with silver and emerald accents, sidebar on desktop and bottom tabs on phones.">
+<meta name="theme-color" content="#050505">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>
+const MONO='data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='#0d0d0d'/><circle cx='50' cy='50' r='44' fill='none' stroke='#2fd08a' stroke-width='3'/><text x='50' y='58' font-size='26' font-weight='700' text-anchor='middle' fill='#c9cfcd' font-family='Georgia,serif'>CL40</text></svg>");
+function fb(i){i.onerror=null;i.src=MONO}
+</script>
+<style>
+:root{--bg:#050505;--s:#0d0d0d;--ln:#1e201f;--tx:#e8ebe9;--mu:#838a86;--ag:#c9cfcd;--em:#2fd08a}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 14px 12px;border-bottom:1px solid var(--ln)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid var(--ag)}
+.top h1{font:600 18px Georgia,serif;letter-spacing:.02em;flex:1}
+#net{font-size:12px;color:var(--mu)}
+#net:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--em);margin-right:5px}
+#net.off:before{background:var(--ag)}
+#q{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--ln);background:var(--s);color:var(--tx);font-size:16px;outline:0;-webkit-appearance:none}
+#q:focus{border-color:var(--em)}
+main{padding:0 14px;max-width:1240px;margin:0 auto}
+h2{font:600 15px Georgia,serif;color:var(--ag);margin:22px 0 10px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.c{background:var(--s);border:1px solid var(--ln);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.cv{position:relative;aspect-ratio:1;overflow:hidden;background:#0d0d0d}
+.cv[data-a]{cursor:pointer}
+.cv svg,.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cb{padding:10px;flex:1;display:flex;flex-direction:column}
+.cb b{font-size:14px;line-height:1.3}
+.cb small{color:var(--mu);font-size:12px}
+.cb em{color:var(--ag);font-size:12px;margin-top:3px}
+.tag{font-size:11px;color:var(--em);font-style:normal}
+.bt{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:8px}
+.b{display:inline-block;border:1px solid var(--ln);background:var(--bg);color:var(--ag);padding:8px 10px;border-radius:8px;font-size:12px;text-decoration:none}
+.b.p{border-color:var(--em);color:var(--em)}
+.e{color:var(--mu);padding:28px 0}
+footer{max-width:1240px;margin:32px auto 0;padding:0 14px;display:flex;gap:12px;align-items:flex-start;color:var(--mu);font-size:12px}
+footer img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--ln)}
+#nv{position:fixed;z-index:10;left:0;right:0;bottom:0;display:flex;background:var(--s);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
+#nv button{flex:1;padding:9px 0 8px;background:none;border:0;color:var(--mu);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+#nv button span{font-size:18px}
+#nv button.on{color:var(--em)}
+.hint{display:none}
+#pl{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:30;background:var(--s);border-top:1px solid var(--ln);padding:9px 14px}
+#pt{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sk{width:100%;accent-color:var(--em);margin:6px 0}
+.pc{display:flex;justify-content:space-between;gap:4px}
+.pc button{flex:1;padding:10px 0;background:none;border:0;color:var(--ag);font-size:14px}
+.pc button.on{color:var(--em)}
+#ov{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column;padding:env(safe-area-inset-top) 0 150px}
+#ov.on{display:flex}
+.oh{display:flex;gap:6px;align-items:center;padding:10px 14px;flex-wrap:wrap}
+.oh b{flex:1 1 100%;font:600 17px Georgia,serif}
+.oh label{color:var(--mu);font-size:13px;display:flex;gap:8px;align-items:center}
+#cs{accent-color:var(--em);width:110px}
+#cr{flex:1;overflow-y:auto;padding:65vh 24px;text-align:center;font:clamp(20px,2.4vw,30px)/1.75 Georgia,serif;white-space:pre-wrap;color:var(--ag);-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+#ed{display:none;flex:1;margin:0 14px;padding:14px;background:var(--s);color:var(--tx);border:1px solid var(--ln);border-radius:10px;font:16px/1.5 system-ui,sans-serif;resize:none}
+#ov.ing #cr,#ov.ing #cp,#ov.ing label{display:none}
+#ov.ing #ed{display:block}
+#vo{position:fixed;inset:0;z-index:40;background:#000;display:none;flex-direction:column;justify-content:center;gap:12px;padding:12px}
+#vo.on{display:flex}
+#v{width:100%;max-height:80vh;background:#000}
+#vx{align-self:center}
+#to{position:fixed;left:50%;bottom:calc(180px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ag);color:#050505;padding:9px 16px;border-radius:20px;font-size:13px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+#to.on{opacity:1}
+.lk{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.nl{display:block;text-decoration:none;color:var(--tx);background:var(--s);border:1px solid var(--ln);border-radius:10px;padding:12px 14px}
+.nl b{display:block;font-size:14px;font-weight:600}
+.nl small{display:block;color:var(--mu);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rt{width:100%;border-collapse:collapse;font-size:13px}
+.rt th,.rt td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+.rt th{color:var(--mu);font-weight:500}
+.nt{color:var(--mu);font-size:12px;margin-top:8px}
+@media(max-width:899px){body.ov #pl{bottom:0;padding-bottom:calc(9px + env(safe-area-inset-bottom))}}
+@media(min-width:900px){
+body{padding-left:220px;padding-bottom:110px}
+.g{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.b{font-size:13px}
+#nv{top:0;right:auto;width:220px;flex-direction:column;gap:4px;border-top:0;border-right:1px solid var(--ln);padding:28px 12px}
+#nv button{flex:none;flex-direction:row;gap:12px;font-size:15px;padding:12px 14px;border-radius:10px}
+#nv button.on{background:var(--bg)}
+.hint{display:block;margin-top:auto;color:var(--mu);font-size:12px;line-height:1.7}
+#pl{left:220px;bottom:0;display:flex;align-items:center;gap:20px;padding:12px 20px}
+#pt{width:220px;flex:none}
+#sk{flex:1;margin:0}
+.pc button{flex:none;padding:10px 12px}
+#ov{padding-bottom:90px}
+#to{bottom:110px}
+}
+@media(prefers-reduced-motion:reduce){#to{transition:none}}
+</style></head>
+<body>
+<header>
+<div class="top"><img src="art-owner.png" alt="" onerror="fb(this)"><h1>Chico Loco 40</h1><span id="net"></span><button class="b" id="in" hidden>Install</button></div>
+<input id="q" type="search" placeholder="Search songs, lyrics, albums, or DVD films..." autocomplete="off" enterkeyhint="search">
+</header>
+<main id="list"></main>
+<footer><img src="art-owner.png" alt="" onerror="fb(this)"><p>℗ 2026 Chico Loco 40 / CL40 World © 2026 CL40 World / Rights Organization WR Beats. All Rights Reserved.</p></footer>
+<nav id="nv"><button data-t="all" class="on"><span>⌂</span>Home</button><button data-t="audio"><span>♪</span>Audio</button><button data-t="lyric"><span>☰</span>Lyrics</button><button data-t="film"><span>▶</span>Films</button><button data-t="store"><span>❖</span>Store</button><button data-t="net"><span>◎</span>Network</button><p class="hint">Space: play or pause<br>N: next track<br>P: previous track<br>/: search</p></nav>
+<input type="file" id="fi" hidden>
+
+<div id="pl">
+<b id="pt">Nothing playing</b>
+<input type="range" id="sk" min="0" max="1000" value="0" aria-label="Seek">
+<div class="pc"><button id="sh" aria-label="Shuffle">⇄</button><button id="pv" aria-label="Previous">◀◀</button><button id="pp" aria-label="Play or pause">▶</button><button id="nx" aria-label="Next">▶▶</button><button id="rp" aria-label="Repeat">⟳</button><button id="sl" aria-label="Sleep timer">☾</button><button id="ly">Lyrics</button></div>
+</div>
+
+<div id="ov">
+<div class="oh"><b id="ct"></b><button class="b" id="cp">Pause</button><button class="b" id="ce">Edit</button><a class="b" id="cg" target="_blank" rel="noopener">Genius</a><button class="b" id="cx">Close</button><label>Speed <input type="range" id="cs" min="10" max="120" value="40"></label></div>
+<div id="cr"></div>
+<textarea id="ed" placeholder="Paste the full lyrics here. They stay on this device and work offline."></textarea>
+</div>
+<div id="vo"><video id="v" controls playsinline></video><button class="b" id="vx">Close video</button></div>
+<div id="to"></div>
+
+<script>
+const AM='https://audiomack.com/chicoloco40',GE='https://genius.com/Chico-loco-40-',PB='https://payhip.com/b/';
+const YT='https://www.youtube.com/results?search_query=',DM='https://www.dailymotion.com/search/';
+const NOLY='No lyrics saved for this track yet. Tap Edit to paste them.';
+const A=(id,t,p,l)=>({id,k:'audio',t,l,L:[['Audiomack',AM+'/song/'+p]]});
+const Y=(id,t,g)=>({id,k:'lyric',t,L:[['Genius',g]]});
+const D=[
+{id:'artist',k:'audio',t:'Chico Loco 40',s:'Artist profile on Audiomack',L:[['Audiomack',AM]]},
+A('majara','MAJARA','majara'),A('atmosphere','Atmosphere','atmosphere'),A('remix','Remix DJ Cinema Good','remix-dj-cinema-good'),
+A('dh','Dark Horror','dark-horror'),A('misophonia','Misophonia','misophonia'),A('dead','DEAD INSIDE','dead-inside'),
+A('euro','EURO STREET FILES','euro-street-files'),A('s18169','18169','18169','album'),
+Y('album','Album 18169','https://genius.com/albums/Chico-loco-40/18169'),
+Y('atmosphere','Atmosphere',GE+'atmosphere-lyrics'),
+Y('three','Three Poems and a Sealed File',GE+'three-poems-and-a-sealed-file-annotated'),
+Y('dh2','Dark Horror II',GE+'dark-horror-lyrics-ll-lyrics'),
+Y('nosoy','No Soy Un Ladrón',GE+'no-soy-un-ladron-lyrics'),
+Y('norights','No Rights La Bank',GE+'no-rights-la-bank-lyrics'),
+Y('remix','Remix DJ Cinema Good',GE+'remix-dj-cinema-good-lyrics'),
+Y('euro','EURO STREET FILES',GE+'euro-street-files-lyrics'),
+Y('dh3','Dark Horror III',GE+'dark-horror-lyrics-lll-lyrics'),
+Y('libari','Dark Libari 2010',GE+'dark-libari-2010-lyrics'),
+Y('dead','DEAD INSIDE',GE+'dead-inside-lyrics'),
+Y('majara','MAJARA',GE+'majara-lyrics'),
+Y('dh','Dark Horror',GE+'dark-horror-lyrics'),
+Y('misophonia','Misophonia',GE+'misophonia-lyrics'),
+{id:'doc',k:'film',lf:1,t:'CL40 World Documentary',s:'Samir Libari, 2024 to 2026. Load the MP4 from your DVD project.',L:[]},
+{id:'teaser',k:'film',lf:1,e:1,t:'Gaming & Dark 3D Animation Teaser 2027',L:[['YouTube',YT+encodeURIComponent('Chico Loco 40 Gaming Dark 3D Animation Teaser 2027')]]},
+{id:'visual',k:'film',lf:1,e:1,t:'Dark Libari 2010 Visualizer Film',L:[['YouTube',YT+encodeURIComponent('Chico Loco 40 Dark Libari 2010 Visualizer')],['Dailymotion','https://dai.ly/xbz2g1m']]},
+{id:'nosoyf',k:'film',lf:1,e:1,t:'No Soy Un Ladrón',L:[['Dailymotion',DM+encodeURIComponent('No Soy Un Ladrón')]]},
+{id:'hub',k:'store',t:'Payhip Storefront',s:'All DVDs and releases',L:[['Open','https://payhip.com/cl40worlddvd']]},
+...['HzBKk','QvCmD','qpZrO','SNQxq','CeMp1','dbUIB','FhbT1'].map((c,i)=>({id:'r'+(i+1),k:'store',lf:1,t:'DVD Release '+(i+1),s:'DVD release on Payhip',L:[['Payhip',PB+c]]})),
+{id:'w',k:'store',t:'CL40 World',s:'Official portal',L:[['Open','https://cl40.world']]},
+{id:'c',k:'store',t:'CL40 Contact',s:'Official portal',L:[['Open','https://cl40.contact']]},
+{id:'bk',k:'store',t:'Booklabria',s:'Books',L:[['Open','https://booklabria.com']]},
+{id:'gh',k:'store',t:'GitHub',s:'Source and projects',L:[['Open','https://github.com/chicoloco40']]}
+];
+const SEC=[['audio','Audio (Audiomack)'],['lyric','Lyrics (Genius)'],['film','Films and videos'],['store','DVDs, books and portals']];
+const $=s=>document.querySelector(s);
+const byId=(k,i)=>D.find(x=>x.k==k&&x.id==i);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sub=it=>it.s||(it.k=='audio'?'Audiomack, WR Beats Music Group':it.k=='lyric'?'Genius lyrics':'CL40 World Film');
+const lk=it=>(it.k=='audio'?'a:':'f:')+it.id;
+const ik=it=>'i:'+it.k+it.id;
+const ly=it=>it.k=='lyric'?it.id:(it.l||it.id);
+let tab='all',qs='',have=new Set(),LY={},IM={},LK={};
+const lnk=it=>it.L.map((x,j)=>j==0&&LK[it.id]?[x[0],LK[it.id]]:x);
+
+/* IndexedDB keys: a: audio, f: film, l: lyrics, i: cover image, u: link override */
+const idb=new Promise((ok,no)=>{const r=indexedDB.open('cl40',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const tx=(m,f)=>idb.then(d=>new Promise((ok,no)=>{const q=f(d.transaction('kv',m).objectStore('kv'));q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}));
+const get=k=>tx('readonly',s=>s.get(k)),put=(k,v)=>tx('readwrite',s=>s.put(v,k)),del=k=>tx('readwrite',s=>s.delete(k)),keys=()=>tx('readonly',s=>s.getAllKeys());
+function toast(m){const t=$('#to');t.textContent=m;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),2400)}
+
+/* Generated covers: CSS gradient plus inline SVG art, optional uploaded photo on top */
+const hs=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+function art(it){
+  const h=hs(it.k+it.id),a=10+h%80,b=10+(h>>8)%80,c=12+(h>>16)%25,E='#2fd08a',S='#c9cfcd';
+  const g=[
+  `<circle cx="${a}" cy="${b}" r="${c+22}" fill="none" stroke="${E}" stroke-width="1"/><circle cx="${a}" cy="${b}" r="${c+8}" fill="none" stroke="${S}" stroke-width=".6"/><circle cx="${a}" cy="${b}" r="${c-6}" fill="${E}" opacity=".25"/>`,
+  `<path d="M-5 ${a}L105 ${b}M-5 ${a+20}L105 ${b+20}M-5 ${a+40}L105 ${b+40}" stroke="${E}" stroke-width=".8" fill="none"/><path d="M${a} -5L${b} 105" stroke="${S}" stroke-width=".6"/>`,
+  `<polygon points="${a},${b-c} ${a+c*1.3},${b+c} ${a-c*1.3},${b+c}" fill="none" stroke="${E}" stroke-width="1.2"/><polygon points="${a},${b-c*2} ${a+c*2.6},${b+c*2} ${a-c*2.6},${b+c*2}" fill="none" stroke="${S}" stroke-width=".5"/>`,
+  `<rect x="${a-c}" y="${b-c}" width="${c*2}" height="${c*2}" transform="rotate(${h%45} ${a} ${b})" fill="none" stroke="${E}" stroke-width="1.2"/><rect x="${a-c*2}" y="${b-c*2}" width="${c*4}" height="${c*4}" transform="rotate(${h%45+20} ${a} ${b})" fill="none" stroke="${S}" stroke-width=".5"/>`][h%4];
+  return g+`<text x="8" y="93" font-size="13" font-family="Georgia,serif" font-weight="700" fill="${S}" opacity=".85">${esc(it.t.slice(0,3).toUpperCase())}</text>`;
+}
+const grad=it=>{const h=hs(it.k+it.id);return `linear-gradient(${h%360}deg,#050505 30%,hsl(${150+h%40} ${30+h%30}% ${10+h%8}%))`};
+
+/* Network page: official directory */
+const ss=n=>'https://'+n+'.substack.com',qa=n=>'https://'+n+'.quora.com';
+const RT=[['Reddit Engine','+240 Billion Lifetime Impressions','World Active / Enterprise Tier'],['TikTok Network','+1.1 Billion Total Engagement','Verified Ecosystem World'],['META Network','+540 Million Reach','Global Synchronized'],['LinkedIn Professional','+1.0 Million Executive Network','Global Node'],['Global Territory','+210 Countries & Regions','Fully Distributed']];
+const N=[
+['Core Portals & Corporate Infrastructure',[['Main Website','https://cl40.world'],['Official Syndicate Contact Hub','https://cl40.contact'],['GitHub Executive Repository','https://github.com/chicoloco40'],['Ghost News & Publishing Engine','https://cl40-world.ghost.io'],['Taskade Operations Workspace','https://cl40-world-1273.taskade.app/'],['Grigora App Portal','https://cl40world.grigora.app'],['WordPress Hub: Chico Loco 40','https://chicoloco40.wordpress.com'],['WordPress Hub: CL40 Contact','https://cl40contact.wordpress.com'],['Shopify Storefront','https://shopify.cl40.world'],['Redbubble Merch Store','https://www.redbubble.com/people/cl40world/shop'],['Executive Booking (Cal.com)','https://cal.com/samir-libari-xybidk'],['Corporate Payment Portal (Contra)','https://contra.com/cl40world/pay']]],
+['Legal Governance & Rights Compliance',[['Official Legal Policy 1 (TermsFeed)','https://www.termsfeed.com/live/17b107e2-d672-47a0-b941-e500a59dff48'],['Official Legal Policy 2 (TermsFeed)','https://www.termsfeed.com/live/24a824fb-3c4c-4d21-94f1-620d724ad834'],['Corporate Press Archive (IssueWire / Archive.org)','https://archive.org/details/httpswww.issuewire.comcl40-world-llc-syndicate-establishes-global-portal-international']]],
+['Music Distribution, Streaming & Catalog Registry',[['Spotify Verified Artist','https://open.spotify.com/artist/22fLaOOBnTXVHiM7fe16jZ'],['MusicBrainz Artist Profile','https://musicbrainz.org/user/chicoloco40'],['MusicBrainz Verified Recording (Dark Libari 2010)','https://musicbrainz.org/recording/22e9d977-df71-4e53-8c6f-b56cc8521d1e'],['SoundCloud Official','https://soundcloud.com/chico-loco-40'],['Audiomack Official','https://audiomack.com/chicoloco40'],['BeatStars Producer Hub','https://www.beatstars.com/chicoloco40'],['Genius Artist & Lyrics','https://genius.com/artists/Chico-loco-40'],['YouTube Official Channel','https://youtube.com/@chico-loco-40']]],
+['Cinema, Visual Arts & Gaming Ecosystem',[['IMDb Industry Profile','https://www.imdb.com/user/p.ih4d3wt4nj64qt5vc77y4anipa'],['FilmD Industry Profile','https://app.filmd.co.uk/samir_libari'],['Vimeo Official','https://vimeo.com/cl40world'],['Letterboxd Cinema Hub','https://letterboxd.com/samirlibari/'],['SensCritique Profile','https://www.senscritique.com/cl40world'],['Criticker Profile','https://www.criticker.com/profile/cl40world/'],['Behance Creative Portfolio','https://www.behance.net/cl40world'],['Kick Live Streaming','https://kick.com/chicoloco40live'],['Xbox Gaming Profile','https://play.xbox.com/user/CL40%2520World'],['Discord Bot Authorization','https://discord.com/oauth2/authorize?client_id=1510455630387740812&response_type=code&redirect_uri=https://cl40.contact/&scope=identify']]],
+['Editorial, Journalism & Developer Networks',[['Medium Publications','https://medium.com/@cl40world'],['WriteUpCafe Author','https://writeupcafe.com/author/chicoloco40'],['Mumubl Music Profile','https://mumubl.com/members/chicoloco40/profile/'],['Madison Press Profile','https://madison.com/users/profile/chicoloco40'],['Roadmap.sh Developer Profile','https://roadmap.sh/u/cl40world'],['GitSocial Developer Passport','https://gitsocial.space/passport/chicoloco40'],['Benable Curated Lists','https://benable.com/chicoloco_40'],['Links.fans Hub','https://links.fans/chicoloco40'],['Patreon Membership Hub','https://www.patreon.com/cw/CL40world/membership']]],
+['Substack Corporate Divisions Network',[['Main Substack','https://substack.com/@cl40world'],['CL40 World Publication',ss('cl40world')],['Chico Loco 40 Publication',ss('chicoloco40')],['CL40 World Space',ss('cl40worldspace')],['WR Beats Publication',ss('wrbeats')],['CL40 World News',ss('cl40worldnews')],['CL40 World ArtVirial',ss('cl40worldartvirial')],['CL40 World Music',ss('cl40worldmusic')],['CL40 World Department',ss('cl40worlddepartment')],['CL40 World Labs',ss('cl40worldlabs')],['Ebooks Libria CL40 World',ss('ebookslibriacl40world')]]],
+['Quora Corporate Spaces Network',[['Chico Loco 40',qa('chicoloco40')],['CL40 World Portal',qa('cl40worldportal')],['CL40 World Space',qa('cl40worldspace')],['CL40 World Labs',qa('cl40worldlabs')],['CL40 World EbookLabria',qa('cl40worldebookslibria')],['CL40 World Sinisters',qa('cl40worldsinistersgaming')],['CL40 World Department',qa('cl40worlddepartment')],['CL40 World 7G App MA 6',qa('cl40world7gappmaroc6')],['CL40 World Magazine',qa('cl40worldmagazine')],['CL40 World News Space',qa('cl40worldartvirial')],['Performing Rights Organization WR Beats Space',qa('performingrightsorganizationwrbeats')]]],
+['Press, Reference & Open Source',[['OpenPR: Chico Loco 40 Consolidates Global Music AI','https://www.openpr.com/news/4714696/samir-libari-chico-loco-40-consolidates-global-music-ai'],['Wikipedia Draft: Chico Loco 40','https://en.wikipedia.org/wiki/Draft:Chico_Loco_40'],['SourceForge Profile','https://sourceforge.net/u/cl40world/profile'],['FreePressRelease: DVD Pro Archive and WR Beats DVD App','https://freepressrelease.io/press/samir-libari-chico-loco-40-introduces-dvd-pro-archive-and-wr-beats-music-group-dvd-app']]]
+];
+function netHtml(s){
+  let h='';
+  if(tab=='net'&&!s)h+=`<h2>Global reach (owner-reported)</h2><table class="rt"><tr><th>Platform</th><th>Reach</th><th>Status</th></tr>${RT.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')}</table><p class="nt">Figures are reported by the owner and are not independently verified.</p>`;
+  for(const [n,l] of N){
+    const r=l.filter(x=>!s||(x[0]+' '+x[1]+' '+n).toLowerCase().includes(s));
+    if(r.length)h+=`<h2>${esc(n)}</h2><div class="lk">${r.map(x=>`<a class="nl" target="_blank" rel="noopener" href="${esc(x[1])}"><b>${esc(x[0])}</b><small>${esc(x[1].replace(/^https?:\/\/(www\.)?/,''))}</small></a>`).join('')}</div>`;
+  }
+  return h;
+}
+
+/* Cards and search */
+const bt=(a,k,i,l,c)=>`<button class="b ${c||''}" data-a="${a}" data-k="${k}" data-i="${i}">${l}</button>`;
+const ln=(u,l)=>`<a class="b" target="_blank" rel="noopener" href="${esc(u)}">${esc(l)}</a>`;
+const hay=it=>(it.t+' '+sub(it)+' '+it.k+' '+it.L.map(x=>x[0]).join(' ')+' '+(it.k=='audio'||it.k=='lyric'?LY[ly(it)]||'':'')).toLowerCase();
+function card(it,s){
+  const L=ly(it),f=it.k=='lyric'?!!LY[it.id]:have.has(lk(it)),h=[];
+  const song=it.k=='audio'&&it.id!='artist';
+  const ma=song?['play','audio',it.id]:it.k=='lyric'?['read','lyric',it.id]:it.lf&&f?['watch',it.k,it.id]:null;
+  if(song)h.push(bt('play','audio',it.id,'Play','p'),bt('load','audio',it.id,f?'Replace':'Load'),bt('read','lyric',L,'Lyrics'));
+  if(it.k=='lyric')h.push(bt('read','lyric',it.id,'Scroll','p'),bt('edit','lyric',it.id,f?'Edit':'Add'));
+  if(it.lf){if(f)h.push(bt('watch',it.k,it.id,'Watch','p'));h.push(bt('load',it.k,it.id,f?'Replace MP4':'Load MP4'))}
+  lnk(it).forEach(x=>h.push(ln(x[1],x[0])));
+  if(it.e)h.push(bt('url',it.k,it.id,'Edit link'));
+  h.push(bt('cover',it.k,it.id,'Cover'));
+  let sn='';
+  if(s&&(song||it.k=='lyric')&&LY[L]&&!it.t.toLowerCase().includes(s)){const i=LY[L].toLowerCase().indexOf(s);if(i>=0)sn='<em>…'+esc(LY[L].slice(Math.max(0,i-30),i+60).replace(/\s+/g,' '))+'…</em>'}
+  const im=IM[ik(it)];
+  return `<div class="c"><div class="cv" style="background:${grad(it)}"${ma?` data-a="${ma[0]}" data-k="${ma[1]}" data-i="${ma[2]}"`:''}><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art(it)}</svg>${im?`<img src="${im}" alt="" onerror="this.remove()">`:''}</div><div class="cb"><b>${esc(it.t)}</b>${f?'<i class="tag">On device</i>':''}<small>${esc(sub(it))}</small>${sn}<div class="bt">${h.join('')}</div></div></div>`;
+}
+function render(){
+  const s=qs.trim().toLowerCase();let h='';
+  for(const [k,n] of SEC){
+    if(tab!='all'&&tab!=k)continue;
+    const r=D.filter(it=>it.k==k&&(!s||hay(it).includes(s)));
+    if(r.length)h+=`<h2>${n}</h2><div class="g">${r.map(it=>card(it,s)).join('')}</div>`;
+  }
+  if(tab=='net'||(tab=='all'&&s))h+=netHtml(s);
+  $('#list').innerHTML=h||'<p class="e">Nothing matches. Check the spelling or clear the search.</p>';
+}
+$('#q').oninput=e=>{qs=e.target.value;render()};
+document.querySelectorAll('#nv button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('#nv button').forEach(x=>x.classList.toggle('on',x==b));render();scrollTo(0,0)});
+
+/* File loader (audio, MP4, cover images) */
+function pick(key,go){const f=$('#fi');f.dataset.k=key;f.dataset.go=go?1:'';f.accept=key[0]=='f'?'video/mp4,video/*':key[0]=='i'?'image/*':'audio/*,video/mp4';f.value='';f.click()}
+$('#fi').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;const k=e.target.dataset.k;
+  try{
+    await put(k,f);
+    if(k[0]=='i'){if(IM[k])URL.revokeObjectURL(IM[k]);IM[k]=URL.createObjectURL(f)}else have.add(k);
+    render();toast('Saved on this device: '+f.name);
+    if(e.target.dataset.go)play(k.slice(2));
+  }catch(x){toast('Could not save the file. Free some storage and try again.')}
+};
+function editUrl(id){
+  const it=byId('film',id);if(!it)return;
+  const v=prompt('Paste the exact video link for '+it.t,lnk(it)[0][1]);
+  if(v&&/^https?:\/\//.test(v.trim())){LK[id]=v.trim();put('u:'+id,LK[id]);render();toast('Link saved')}
+}
+
+/* Player */
+const au=new Audio();au.preload='auto';
+let cur=null,shuf=0,rep=0,sl=0,slT,ou,vu;
+const SL=[0,15,30,60];
+const pq=()=>D.filter(x=>x.k=='audio'&&x.id!='artist'&&have.has('a:'+x.id)).map(x=>x.id);
+function sync(){
+  $('#pp').textContent=au.paused?'▶':'❚❚';
+  $('#sh').classList.toggle('on',!!shuf);
+  $('#rp').textContent=['⟳','⟳ all','⟳ 1'][rep];$('#rp').classList.toggle('on',rep>0);
+  $('#sl').textContent=sl?'☾ '+SL[sl]:'☾';$('#sl').classList.toggle('on',!!sl);
+}
+async function play(id){
+  if(!have.has('a:'+id))return pick('a:'+id,1);
+  const b=await get('a:'+id);if(!b)return;
+  if(ou)URL.revokeObjectURL(ou);
+  ou=URL.createObjectURL(b);au.src=ou;cur=id;
+  await au.play().catch(()=>{});
+  const it=byId('audio',id);$('#pt').textContent=it.t;
+  if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:it.t,artist:'Chico Loco 40',album:'WR Beats Music Group',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
+  const L=ly(it);if(LY[L]||$('#ov').classList.contains('on'))credits(L,it.t);
+  sync();
+}
+function step(d){
+  const l=pq();if(!l.length)return;let i;
+  if(shuf&&d>0&&l.length>1){do i=Math.random()*l.length|0;while(l[i]==cur)}
+  else i=(l.indexOf(cur)+d+l.length)%l.length;
+  play(l[i]);
+}
+au.onended=()=>{if(rep==2)return play(cur);const l=pq();if(rep==1||shuf||l.indexOf(cur)<l.length-1)step(1);else sync()};
+au.onplay=au.onpause=sync;
+au.ontimeupdate=()=>{if(au.duration)$('#sk').value=au.currentTime/au.duration*1000};
+$('#sk').oninput=e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration};
+$('#pp').onclick=()=>{if(!au.src)return toast('Pick a track and tap Play');au.paused?au.play():au.pause()};
+$('#nx').onclick=()=>step(1);$('#pv').onclick=()=>step(-1);
+$('#sh').onclick=()=>{shuf=!shuf;sync()};
+$('#rp').onclick=()=>{rep=(rep+1)%3;sync()};
+$('#sl').onclick=()=>{
+  sl=(sl+1)%4;clearTimeout(slT);const m=SL[sl];
+  if(m)slT=setTimeout(()=>{au.pause();sl=0;sync()},m*6e4);
+  sync();toast(m?'Sleep timer: '+m+' min':'Sleep timer off');
+};
+$('#ly').onclick=()=>{const it=byId('audio',cur);if(it)credits(ly(it),it.t);else toast('Pick a track first')};
+if('mediaSession'in navigator){const m=navigator.mediaSession;m.setActionHandler('play',()=>au.play());m.setActionHandler('pause',()=>au.pause());m.setActionHandler('previoustrack',()=>step(-1));m.setActionHandler('nexttrack',()=>step(1))}
+
+/* Cinematic credits lyrics */
+let cid,ed=0,paused=0,spd=40,acc=0,last=0,raf=0;
+function tick(t){
+  raf=requestAnimationFrame(tick);const d=Math.min((t-last)/1000,.1);last=t;
+  if(paused||ed)return;
+  acc+=spd*d;const n=Math.floor(acc);
+  if(n){acc-=n;$('#cr').scrollTop+=n}
+}
+function credits(lid,title){
+  cid=lid;const it=byId('lyric',lid),g=$('#cg');
+  $('#ct').textContent=title||(it?it.t:'Lyrics');
+  g.hidden=!it;if(it)g.href=it.L[0][1];
+  ed=0;paused=0;acc=0;$('#cp').textContent='Pause';$('#ce').textContent='Edit';
+  $('#ov').classList.remove('ing');$('#ov').classList.add('on');document.body.classList.add('ov');
+  $('#cr').textContent=LY[lid]||NOLY;$('#cr').scrollTop=0;
+  if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}
+}
+function toggleEd(){
+  if(!ed){ed=1;$('#ed').value=LY[cid]||'';$('#ov').classList.add('ing');$('#ce').textContent='Save';return}
+  const v=$('#ed').value.trim();
+  if(v){LY[cid]=v;put('l:'+cid,v)}else{delete LY[cid];del('l:'+cid)}
+  ed=0;acc=0;$('#ov').classList.remove('ing');$('#ce').textContent='Edit';
+  $('#cr').textContent=LY[cid]||NOLY;$('#cr').scrollTop=0;render();toast('Lyrics saved on this device');
+}
+$('#ce').onclick=toggleEd;
+$('#cp').onclick=()=>{paused=!paused;$('#cp').textContent=paused?'Resume':'Pause'};
+$('#cs').oninput=e=>spd=+e.target.value;
+$('#cx').onclick=()=>{$('#ov').classList.remove('on');document.body.classList.remove('ov');cancelAnimationFrame(raf);raf=0;ed=0};
+
+/* Local films */
+async function watch(id){
+  const b=await get('f:'+id);if(!b)return;au.pause();
+  vu=URL.createObjectURL(b);$('#v').src=vu;$('#vo').classList.add('on');$('#v').play().catch(()=>{});
+}
+function closeVideo(){const v=$('#v');v.pause();v.removeAttribute('src');v.load();if(vu)URL.revokeObjectURL(vu);$('#vo').classList.remove('on')}
+$('#vx').onclick=closeVideo;
+
+$('#list').onclick=e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const{a,k,i}=b.dataset;
+  if(a=='play')play(i);
+  else if(a=='load')pick((k=='audio'?'a:':'f:')+i,0);
+  else if(a=='watch')watch(i);
+  else if(a=='read')credits(i);
+  else if(a=='edit'){credits(i);toggleEd()}
+  else if(a=='cover')pick('i:'+k+i,0);
+  else if(a=='url')editUrl(i);
+};
+
+/* Keyboard shortcuts (desktop) */
+addEventListener('keydown',e=>{
+  const t=e.target,typing=t.tagName=='TEXTAREA'||(t.tagName=='INPUT'&&t.type=='search');
+  if(e.key=='Escape'){if($('#vo').classList.contains('on'))closeVideo();else if($('#ov').classList.contains('on'))$('#cx').click();return}
+  if(typing||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key=='/'){e.preventDefault();$('#q').focus()}
+  else if(e.code=='Space'){e.preventDefault();$('#pp').click()}
+  else if(e.key=='n'||e.key=='N')step(1);
+  else if(e.key=='p'||e.key=='P')step(-1);
+});
+addEventListener('keyup',e=>{if(e.code=='Space'&&e.target.tagName=='BUTTON')e.preventDefault()});
+
+/* Offline status, install, service worker */
+function net(){const n=$('#net'),o=navigator.onLine;n.className=o?'':'off';n.textContent=o?'Online':'Offline mode'}
+addEventListener('online',net);addEventListener('offline',net);net();
+let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('#in').hidden=false});
+$('#in').onclick=()=>{if(ip)ip.prompt();$('#in').hidden=true};
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+
+(async()=>{
+  try{for(const k of await keys()){const p=k[0];
+    if(p=='l')LY[k.slice(2)]=await get(k);
+    else if(p=='i')IM[k]=URL.createObjectURL(await get(k));
+    else if(p=='u')LK[k.slice(2)]=await get(k);
+    else have.add(k)}}catch(x){}
+  render();sync();
+})();
+</script>
+</body></html>
