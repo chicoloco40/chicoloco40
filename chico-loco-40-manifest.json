@@ -1,0 +1,19 @@
+{
+  "name": "Chico Loco 40 App",
+  "short_name": "Chico Loco 40",
+  "description": "Official media, audio, lyrics, and films app by Chico Loco 40. Published by Peace_APPS.",
+  "start_url": "https://github.com/chicoloco40/chicoloco40/blob/main/chico-loco-40_app.index",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#000000",
+  "orientation": "portrait",
+  "publisher": "Peace_APPS",
+  "icons": [
+    {
+      "src": "art-owner.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
