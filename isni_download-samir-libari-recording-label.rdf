@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:madsrdf="http://www.loc.gov/mads/rdf/v1#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:isni="https://isni.org/ontology#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:void="http://rdfs.org/ns/void#">
+<rdf:Description rdf:about="https://isni.org/isni/0000000531376745">
+<rdf:type rdf:resource="http://schema.org/Person"/>
+<rdfs:label>ISNI 0000 0005 3137 6745</rdfs:label>
+<schema:identifier><rdf:Description><rdf:type rdf:resource="http://schema.org/PropertyValue"/>
+<schema:propertyID rdf:resource="http://www.wikidata.org/entity/Q423048"/>
+<schema:value>0000000531376745</schema:value>
+</rdf:Description>
+</schema:identifier>
+<schema:alternateName>Libari, Samir</schema:alternateName>
+<schema:alternateName>Samir Libari</schema:alternateName>
+<dcterms:source rdf:resource="https://musicbrainz.org/artist/98724c6f-6e2a-44f8-851e-c09639a103fe"/>
+</rdf:Description>
+<rdf:Description rdf:about="https://isni.org/isni/0000000531376745/about">
+<foaf:primaryTopic rdf:resource="https://isni.org/isni/0000000531376745"/>
+<void:inDataset rdf:resource="https://isni.org/isni/data"/>
+<dcterms:license rdf:resource="http://creativecommons.org/publicdomain/zero/1.0/"/>
+</rdf:Description>
+<rdf:Description rdf:about="https://isni.org/isni/0000000531376745/about.rdf">
+<foaf:primaryTopic rdf:resource="https://isni.org/isni/0000000531376745"/>
+<void:inDataset rdf:resource="https://isni.org/isni/data"/>
+<dcterms:license rdf:resource="http://creativecommons.org/publicdomain/zero/1.0/"/>
+</rdf:Description>
+</rdf:RDF>
+
+
