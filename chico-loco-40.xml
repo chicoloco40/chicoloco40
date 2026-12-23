@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ernm:NewReleaseMessage xmlns:ernm="http://ddex.net/xml/ern/431"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://ddex.net/xml/ern/431 http://ddex.net"
+  LanguageAndScriptCode="en"
+  AvsVersionId="3">
+
+  <!-- 1. MESSAGE HEADER -->
+  <MessageHeader>
+    <MessageThreadId>CL40-MSG-2027-001</MessageThreadId>
+    <MessageId>MSG-USCL42601024-2027</MessageId>
+    <MessageSender>
+      <PartyId>PADPIDA2027000001A</PartyId>
+      <PartyName>
+        <FullName>CL40 World</FullName>
+      </PartyName>
+    </MessageSender>
+    <MessageRecipient>
+      <PartyId>PADPIDA2027000002B</PartyId>
+      <PartyName>
+        <FullName>MusicRightsPro / Global DSP</FullName>
+      </PartyName>
+    </MessageRecipient>
+    <MessageCreatedDateTime>2026-12-23T07:30:00Z</MessageCreatedDateTime>
+    <MessageControlType>LiveMessage</MessageControlType>
+  </MessageHeader>
+
+  <!-- 2. PARTY LIST (Artists, Labels, Rights Controllers) -->
+  <PartyList>
+    <Party>
+      <PartyReference>P1</PartyReference>
+      <PartyName>
+        <FullName>Chico Loco 40</FullName>
+      </PartyName>
+      <PartyId>
+        <ISNI>0000000531370745</ISNI>
+      </PartyId>
+    </Party>
+    <Party>
+      <PartyReference>P2</PartyReference>
+      <PartyName>
+        <FullName>Samir Libari</FullName>
+      </PartyName>
+      <PartyId>
+        <IpiNameNumber>04521919764</IpiNameNumber>
+      </PartyId>
+    </Party>
+    <Party>
+      <PartyReference>P3</PartyReference>
+      <PartyName>
+        <FullName>WR Beats Music Group</FullName>
+      </PartyName>
+    </Party>
+    <Party>
+      <PartyReference>P4</PartyReference>
+      <PartyName>
+        <FullName>CL40 World</FullName>
+      </PartyName>
+    </Party>
+  </PartyList>
+
+  <!-- 3. RESOURCE LIST (Sound Recording & ISRC) -->
+  <ResourceList>
+    <SoundRecording>
+      <ResourceReference>A1</ResourceReference>
+      <Type>MusicalWorkSoundRecording</Type>
+      <ResourceId>
+        <ISRC>USCL42601024</ISRC>
+      </ResourceId>
+      <DisplayTitleText>Chico Loco 40 - Official Master</DisplayTitleText>
+      <DisplayArtist SequenceNumber="1">
+        <ArtistPartyReference>P1</ArtistPartyReference>
+        <DisplayArtistRole>MainArtist</DisplayArtistRole>
+      </DisplayArtist>
+      <Contributor SequenceNumber="1">
+        <ContributorPartyReference>P2</ContributorPartyReference>
+        <Role>ComposerLyricist</Role>
+      </Contributor>
+      <PLine>
+        <Year>2027</Year>
+        <PLineText>2027 CL40 Production</PLineText>
+      </PLine>
+      <Duration>PT0H3M00S</Duration>
+      <ParentalWarningType>NotExplicit</ParentalWarningType>
+      <TechnicalDetails>
+        <TechnicalResourceDetailsReference>T1</TechnicalResourceDetailsReference>
+        <AudioCodecType>FLAC</AudioCodecType>
+        <SamplingRate>44.1</SamplingRate>
+        <BitsPerSample>24</BitsPerSample>
+        <IsPreview>false</IsPreview>
+      </TechnicalDetails>
+    </SoundRecording>
+  </ResourceList>
+
+  <!-- 4. RELEASE LIST (Worldwide Rights & Metadata) -->
+  <ReleaseList>
+    <TrackRelease>
+      <ReleaseReference>R1</ReleaseReference>
+      <ReleaseId>
+        <ISRC>USCL42601024</ISRC>
+      </ReleaseId>
+      <DisplayTitleText>Chico Loco 40 - Official Master</DisplayTitleText>
+      <DisplayArtist SequenceNumber="1">
+        <ArtistPartyReference>P1</ArtistPartyReference>
+        <DisplayArtistRole>MainArtist</DisplayArtistRole>
+      </DisplayArtist>
+      <ReleaseLabelReference>P3</ReleaseLabelReference>
+      <PLine>
+        <Year>2027</Year>
+        <PLineText>2027 CL40 Production</PLineText>
+      </PLine>
+      <CLine>
+        <Year>2027</Year>
+        <CLineText>2027 Performing Rights Organization WR Beats</CLineText>
+      </CLine>
+      <Genre>
+        <GenreText>Hip-Hop/Rap</GenreText>
+      </Genre>
+      <ReleaseResourceReference>A1</ReleaseResourceReference>
+      <ParentalWarningType>NotExplicit</ParentalWarningType>
+    </TrackRelease>
+  </ReleaseList>
+
+  <!-- 5. DEAL LIST (Worldwide Distribution & Rights Administration 100%) -->
+  <DealList>
+    <ReleaseDeal>
+      <DealReleaseReference>R1</DealReleaseReference>
+      <Deal>
+        <DealTerms>
+          <TerritoryCode>Worldwide</TerritoryCode>
+          <ValidityPeriod>
+            <StartDate>2027-01-01</StartDate>
+          </ValidityPeriod>
+          <CommercialModelType>SubscriptionModel</CommercialModelType>
+          <Usage>
+            <UseType>OnDemandStream</UseType>
+          </Usage>
+          <RightsController>
+            <RightsControllerPartyReference>P4</RightsControllerPartyReference>
+            <RightsControllerRole>RightsAdministrator</RightsControllerRole>
+            <RightSharePercentage>100.00</RightSharePercentage>
+          </RightsController>
+        </DealTerms>
+      </Deal>
+    </ReleaseDeal>
+  </DealList>
+
+</ernm:NewReleaseMessage>
