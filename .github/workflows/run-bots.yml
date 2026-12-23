@@ -1,29 +1,55 @@
-name: CL40 World AI Automation Agency (Python)
-
-on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
-
-jobs:
-  run-bots:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-
-      - name: Run bots
-        env:
-          # Zid hna ay secret kat7tajou
-          API_KEY: ${{ secrets.API_KEY }}
-        run: python main.py
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "CL40 World",
+  "alternateName": ["CL40 World LLC", "CL40 World Syndicate Portal"],
+  "url": "https://cl40.world",
+  "description": "An international entertainment and music network comprising over 20 brands and production companies, managing rights across more than 210 geographical territories where its listeners are located.",
+  "areaServed": {
+    "@type": "Place",
+    "name": "Worldwide (210+ Geographical Territories)"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "136 1/2 W 15th St",
+    "addressLocality": "New York",
+    "addressRegion": "NY",
+    "postalCode": "10011",
+    "addressCountry": "US"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "email": "legal@cl40.world",
+    "contactType": "Rights Administration & Legal"
+  },
+  "founder": {
+    "@type": "Person",
+    "name": "Samir Libari",
+    "alternateName": "Chico Loco 40",
+    "sameAs": [
+      "https://musicbrainz.org",
+      "https://cl40production.com"
+    ]
+  },
+  "subOrganization": [
+    {
+      "@type": "Organization",
+      "name": "WR Beats Music Group"
+    },
+    {
+      "@type": "Organization",
+      "name": "CL40 Production",
+      "url": "https://cl40production.com"
+    },
+    {
+      "@type": "Organization",
+      "name": "Performing Rights Organization WR Beats"
+    },
+    {
+      "@type": "Organization",
+      "name": "CL40 World Film"
+    }
+  ]
+}
+</script>
