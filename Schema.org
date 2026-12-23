@@ -1,0 +1,6 @@
+"license": "https://creativecommons.org",
+"copyrightHolder": {
+  "@type": "Organization",
+  "name": "CL40 World / Performing Rights Organization WR Beats"
+},
+"copyrightYear": "2027"
