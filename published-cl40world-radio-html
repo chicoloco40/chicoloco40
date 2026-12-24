@@ -1,0 +1,49 @@
+This XML file does not appear to have any style information associated with it. The document tree is shown below.
+<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:art19="https://art19.com/xmlns/rss-extensions/1.0" xmlns:googleplay="http://www.google.com/schemas/play-podcasts/1.0/" version="2.0" crxemulator-bridged="" crxemulator="">
+<channel>
+<title>CL40 World Radio</title>
+<description>
+<![CDATA[ <p>Official Radio &amp; DVD division of CL40 World, CL40 Production, and WR Beats Music Group, led by Samir Libari (Chico Loco 40) — Owner, CEO, COO, CTO, CFO &amp; CMO. Broadcasting 24/7 Hip-Hop, Rap, and Electronic alongside physical DVD/CD editions, dark horror films, and exclusive catalog premieres across 210+ global territories.</p> ]]>
+</description>
+<generator>audio.com</generator>
+<atom:link href="https://audio.com/rss/author/1885396353267070" rel="self" type="application/rss+xml"/>
+<link>https://audio.com/cl40world-radio</link>
+<itunes:owner>
+<itunes:name>CL40 World Radio</itunes:name>
+<itunes:email>founder.american@cl40.world</itunes:email>
+</itunes:owner>
+<itunes:author>CL40 World Radio</itunes:author>
+<itunes:summary>
+<![CDATA[ <p>Official Radio &amp; DVD division of CL40 World, CL40 Production, and WR Beats Music Group, led by Samir Libari (Chico Loco 40) — Owner, CEO, COO, CTO, CFO &amp; CMO. Broadcasting 24/7 Hip-Hop, Rap, and Electronic alongside physical DVD/CD editions, dark horror films, and exclusive catalog premieres across 210+ global territories.</p> ]]>
+</itunes:summary>
+<language>en</language>
+<itunes:category text="Other"/>
+<itunes:explicit>no</itunes:explicit>
+<itunes:image href="https://audio.com/s3w/audio.com.static/user/avatar/97/65/1885411817146597.jpeg"/>
+<image>
+<url>https://audio.com/s3w/audio.com.static/user/avatar/97/65/1885411817146597.jpeg</url>
+<link>https://audio.com/cl40world-radio</link>
+<title>CL40 World Radio</title>
+</image>
+<item>
+<title>حقوق الملكية الفكرية وحرية التعبير في المغرب_ هل الفن هواية أم تهميش للحقيقة _ تقرير خاص على بودكاست</title>
+<description>
+<![CDATA[ <p>Special 1-hour documentary podcast by Samir Libari (Chico Loco 40) on CL40 World Radio examining Intellectual Property Rights and Freedom of Expression in Morocco: Is Art a Hobby or the Marginalization of Truth? A full account exposing the marginalization of independent creators and telling the complete story behind artistic rights and fair recognition.
+Production: CL40 World Radio | CL40 Production | WR Beats Music Group</p> ]]>
+</description>
+<itunes:title>حقوق الملكية الفكرية وحرية التعبير في المغرب_ هل الفن هواية أم تهميش للحقيقة _ تقرير خاص على بودكاست</itunes:title>
+<itunes:episodeType>full</itunes:episodeType>
+<itunes:summary>Special 1-hour documentary podcast by Samir Libari (Chico Loco 40) on CL40 World Radio examining Intellectual Property Rights and Freedom of Expression in Morocco: Is Art a Hobby or the Marginalization of Truth? A full account exposing the marginalization of independent creators and telling the complete story behind artistic rights and fair recognition. Production: CL40 World Radio | CL40 Production | WR Beats Music Group</itunes:summary>
+<content:encoded>
+<![CDATA[ <p>Special 1-hour documentary podcast by Samir Libari (Chico Loco 40) on CL40 World Radio examining Intellectual Property Rights and Freedom of Expression in Morocco: Is Art a Hobby or the Marginalization of Truth? A full account exposing the marginalization of independent creators and telling the complete story behind artistic rights and fair recognition.
+Production: CL40 World Radio | CL40 Production | WR Beats Music Group</p> ]]>
+</content:encoded>
+<guid isPermaLink="false">https://api.audio.com/audio/play?username=cl40world-radio&slug=cl40world-radio-samir-libari</guid>
+<pubDate>Thu, 24 Dec 2026 04:18:40 +0000</pubDate>
+<itunes:explicit>no</itunes:explicit>
+<itunes:image href="https://audio.com/s3w/audio.com.static/audio/image/90/93/1885429742219390-1885441688783643.jpeg"/>
+<itunes:duration>3682</itunes:duration>
+<enclosure url="https://api.audio.com/audio/play?username=cl40world-radio&slug=cl40world-radio-samir-libari" type="audio/mpeg" length="88377677"/>
+</item>
+</channel>
+</rss>
