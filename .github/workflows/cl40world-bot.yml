@@ -1,0 +1,25 @@
+name: CL40-Intel AI Bot
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install
+      - name: Run CL40-Intel AI
+        env:
+          TWITCH_BOT_USERNAME: ${{ secrets.TWITCH_BOT_USERNAME }}
+          TWITCH_OAUTH_TOKEN: ${{ secrets.TWITCH_OAUTH_TOKEN }}
+          TWITCH_CHANNEL: ${{ secrets.TWITCH_CHANNEL }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_BASE_URL: https://openrouter.ai
+          AI_MODEL: openrouter/free
+        run: timeout 25s node bot.js || true
